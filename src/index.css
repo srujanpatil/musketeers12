@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #090D12;
+  --color-cockpit: #111820;
+  --color-cockpit-elevated: #161F2A;
+  --color-hairline: #1F2A37;
+  --color-volt: #10F5A0;
+  --color-volt-dim: #0BC982;
+  --color-caution: #F59E0B;
+  --color-alert: #F43F5E;
+  --color-backup: #22D3EE;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #090D12;
+    color: #E6EDF5;
+    font-family: var(--font-sans);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090D12;
+}
+::-webkit-scrollbar-thumb {
+  background: #243040;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334358;
+}
+
+/* Custom range slider for EV cockpit */
+input[type="range"].volt-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #1F2A37;
+  outline: none;
+}
+input[type="range"].volt-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #10F5A0;
+  border: 2px solid #090D12;
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+input[type="range"].volt-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"].volt-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #10F5A0;
+  border: 2px solid #090D12;
+  cursor: pointer;
+}
+input[type="range"].volt-slider.caution-slider::-webkit-slider-thumb {
+  background: #F59E0B;
+}
+input[type="range"].volt-slider.caution-slider::-moz-range-thumb {
+  background: #F59E0B;
+}
+
+/* Leaflet dark cockpit overrides */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #090D12;
+  font-family: var(--font-sans);
+  isolation: isolate;
+}
+.leaflet-control-zoom {
+  border: 1px solid #1F2A37 !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+.leaflet-control-zoom a {
+  background-color: #111820 !important;
+  color: #E6EDF5 !important;
+  border-bottom: 1px solid #1F2A37 !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 16px !important;
+}
+.leaflet-control-zoom a:hover {
+  background-color: #1A2430 !important;
+  color: #10F5A0 !important;
+}
+.leaflet-control-attribution {
+  background: rgba(9, 13, 18, 0.82) !important;
+  color: #7D8DA1 !important;
+  font-size: 10px !important;
+  backdrop-filter: blur(4px);
+}
+.leaflet-control-attribution a {
+  color: #9FB0C4 !important;
+}
+
+.volt-tooltip.leaflet-tooltip {
+  background: #111820;
+  color: #E6EDF5;
+  border: 1px solid #2A384A;
+  border-radius: 8px;
+  padding: 6px 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  font-size: 12px;
+}
+.volt-tooltip.leaflet-tooltip-top::before {
+  border-top-color: #2A384A;
+}
+
+.volt-pin-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+.volt-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 11px;
+  color: #090D12;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.volt-pin:hover {
+  transform: scale(1.16);
+}
+.volt-pin-primary {
+  width: 34px;
+  height: 34px;
+  border: 2.5px solid #E6EDF5;
+}
+.volt-pin-backup {
+  width: 30px;
+  height: 30px;
+  border: 2px dashed #22D3EE;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18), 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+.volt-pin-normal {
+  width: 26px;
+  height: 26px;
+  border: 2px solid #090D12;
+  font-size: 10px;
+}
+.volt-pin-selected {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 4px rgba(230, 237, 245, 0.35), 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+.volt-endpoint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: "JetBrains Mono", monospace;
+  border: 2px solid #090D12;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

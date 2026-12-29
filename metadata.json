@@ -1,0 +1,6 @@
+{
+  "name": "VoltRoute",
+  "description": "EV Charging Reliability & Range Anxiety Planner with real-world range adjustment, automatic backup charger fail-safes, outage simulation, and crowdsourced station check-ins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
